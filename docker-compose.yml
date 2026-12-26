@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tiket-acara-db
+    environment:
+      POSTGRES_USER: tiket
+      POSTGRES_PASSWORD: tiket123
+      POSTGRES_DB: tiket_acara
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+      - tiket_data:/var/lib/postgresql/data
+
+volumes:
+  tiket_data:
